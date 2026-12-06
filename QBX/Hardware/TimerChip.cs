@@ -98,10 +98,10 @@ public class TimerChip
 				return Timer0.ReadData();
 			case Timer1DataPort:
 				handled = true;
-				return Timer0.ReadData();
+				return Timer1.ReadData();
 			case Timer2DataPort:
 				handled = true;
-				return Timer0.ReadData();
+				return Timer2.ReadData();
 		}
 
 		handled = false;
