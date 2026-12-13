@@ -192,6 +192,7 @@ public class OSXINodeProvider : INodeProvider<INode>
 		public timespec st_atimespec;
 		public timespec st_mtimespec;
 		public timespec st_ctimespec;
+		public timespec st_birthtimespec;
 		public ulong st_size;
 		public ulong st_blocks;
 		public uint st_blksize;
