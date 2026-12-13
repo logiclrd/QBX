@@ -48,6 +48,8 @@ DECLARE SUB MakeHoles ()
 DECLARE SUB MakeShell ()
 DECLARE SUB MakeStem ()
 DECLARE SUB RotateMeshForPresentation ()
+DECLARE SUB RotatePointForPresentation (x!, y!, z!)
+DECLARE SUB UnrotatePointForPresentation (x!, y!, z!)
 DECLARE SUB RotateForPresentation ()
 DECLARE FUNCTION InPoly% (x!, y!, k%)
 DECLARE FUNCTION IsHole% (x!, y!, z!)
@@ -219,7 +221,7 @@ END FUNCTION
 FUNCTION Lit% (BYVAL x!, BYVAL y!, BYVAL z!)
     ' Light is inside the shell. The front polygons are angular apertures
     ' extending radially from the origin, so they cast conical light beams.
-    RotatePointForPresentation x!, y!, z!
+    UnrotatePointForPresentation x!, y!, z!
     yp! = y! / YSQUASH
     d! = SQR(x! * x! + z! * z! + yp! * yp!)
     IF d! < .88 * OuterRad!(x!, y!, z!) THEN
